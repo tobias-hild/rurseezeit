@@ -2,15 +2,15 @@
 
 Projektteil der Regeln für jeden Agenten. Die allgemeinen Regeln stehen in `regeln/AGENTS.basis.md`; lies sie zuerst, sie gelten zusammen mit diesem Teil. Die Regeldatei des Harness im Repo-Wurzelordner bindet beide Dateien ein (siehe `playbook/adapter/README.md`). Ablauf des Workflow-Systems: `playbook/playbook.md`, Befehle in `skills/`, Projektprofil `.factory/projekt.md`.
 
-Diese Datei enthält nur, was für dieses Projekt gilt. Eine Regel steht entweder hier oder im allgemeinen Teil, nie in beiden. Stand 2026-12-11: Erstanlage; mit OFFEN markierte Punkte werden in /kickoff geklärt.
+Diese Datei enthält nur, was für dieses Projekt gilt. Eine Regel steht entweder hier oder im allgemeinen Teil, nie in beiden. Stand 2026-12-11: Kickoff abgeschlossen; noch mit OFFEN markierte Punkte stehen im Projektprofil.
 
 ## Projekt
-Rurseezeit: Webseite. Geplant: GitHub plus Cloudflare plus Astro. Profil: `.factory/projekt.md`.
+Rurseezeit: Website einer Bootsvermietung mit Segelschule. Stack: Astro, Tailwind CSS v4 (Token-Vertrag), Cloudflare (Workers Builds, R2), GitHub. Profil: `.factory/projekt.md`.
 
 Befehle: `pnpm test`, `pnpm build` (Platzhalter, bis das Astro-Gerüst steht; Paketmanager und Node-Version OFFEN), Entwicklung und Lint OFFEN. Tests: Vitest (Zod-Schema, Redirect-Prüfung, Formular-Logik) und axe für A11Y zuerst; Playwright bei Bedarf. Frontend-Arbeit folgt verbindlich `~/Dev/wordpress-exit/_templates/A11Y.md`. Texte auf Deutsch.
 
 ## Architektur in Kürze
-OFFEN, wird in /kickoff geklärt. Der Repo-Ordner `site/` enthält nur Repo-Inhalt; Konzepte, Recherche, Vorschau, Assets und Vorfallunterlagen liegen im Überordner außerhalb von Git und werden nicht ins Repo kopiert.
+Statische Astro-Seite mit Inhalten aus dem CMS (Pages CMS und Rigel CMS wechselbar, Zod-Schema als einzige Schemaquelle), je Kunde eine `tokens.css`, Bausteine als Astro-Komponenten, Formular-Endpunkt als Worker. Das Gerüst steht noch nicht (OFFEN). Seiten und Bausteine: `.factory/projekt.md`. Der Repo-Ordner `site/` enthält nur Repo-Inhalt; Konzepte, Recherche, Vorschau, Assets und Vorfallunterlagen liegen im Überordner außerhalb von Git und werden nicht ins Repo kopiert.
 
 ## Go-Gates (Rurseezeit)
 - **Rollen und Zweige:** Der Agent baut, der Eigentümer des Projekts entscheidet und merged die Arbeits-Branches des Agenten. Hauptzweig ist `main`; für den Agenten ist `main` gesperrt (Schutz-Hooks und Git-Hook, `.factory/factory.conf`).
