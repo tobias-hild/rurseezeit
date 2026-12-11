@@ -59,6 +59,13 @@ Quelle: `.factory/risiko-pfade.txt`. Nur mit Go: die Sperren (`.factory/hooks/**
 ## Umgebung und Backlog
 Remote: `https://github.com/tobias-hild/rurseezeit.git`. Tracker: GitHub Issues mit Board. Backlog-Konvention: `playbook/backlog-konvention.md`. Entscheider: der Eigentümer. Chat-Übergaben liegen auf dem geschützten Zweig `uebergaben` (nur Claude Code schreibt, per Fast-Forward-Push).
 
+Backlog-Schema (Stand 2026-12-11):
+- **Board:** GitHub-Projekt „RurseeZeit Backlog“ (Nummer 3, Eigentümer-Konto). Spalten (Feld „Status“): `Backlog`, `Ready`, `In progress`, `In review`, `Done`. „Bereit“ im Sinne von `/ready` heißt Spalte `Ready`, kein Label.
+- **Priorität:** Die Reihenfolge in der Spalte `Ready` ist die Priorität. Es gibt keine Prioritäts-Labels.
+- **Typ-Labels:** `bug`, `enhancement`, `documentation`, `accessibility`. Die übrigen Standardlabels von GitHub bleiben unbenutzt.
+- **Entscheidungs-Flags (für `/inbox`):** `zu-entscheiden` (wartet auf den Eigentümer) und `zu-pruefen` (wartet auf Prüfung). Außerdem `epic` für Vorhaben, die in Teil-Issues geschnitten sind.
+- **Wer ändert:** Labels und Board ändert nur der Eigentümer oder der Agent auf ausdrückliches Go im Chat. Skills setzen nichts von sich aus.
+
 ## Prüf-Konto, Schreibsperre, Testumgebung
 - Prüfumgebung: lokal (`astro dev` oder `wrangler dev`) plus Preview-URL im Konto des Eigentümers. Kein Prüf-Konto, keine Produktion bis zum Umzug ins Konto des Kunden.
 - Tests: Vitest (Zod-Schema, Redirect-Prüfung, Formular-Logik) und axe zuerst, Playwright bei Bedarf.
