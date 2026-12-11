@@ -14,7 +14,7 @@ OFFEN, wird in /kickoff geklärt. Der Repo-Ordner `site/` enthält nur Repo-Inha
 
 ## Go-Gates (Rurseezeit)
 - **Rollen und Zweige:** Der Agent baut, der Eigentümer des Projekts entscheidet und merged die Arbeits-Branches des Agenten. Hauptzweig ist `main`; für den Agenten ist `main` gesperrt (Schutz-Hooks und Git-Hook, `.factory/factory.conf`).
-- **Kunde schreibt Inhalte direkt auf `main`:** Der Kunde pflegt Inhalte (Kurstermine, Kapazitätsstatus, Slides, Redirects) über das CMS und schreibt dabei wie bei Apartment 17 direkt auf `main`. Das ist gewollt und keine Regelverletzung. Die Sperre in diesem Projekt bindet nur den Agenten und lokale Werkzeuge. Auf GitHub gibt es keinen Branchschutz (gemessen 2026-12-11: „Branch not protected“, Rulesets leer; für private Repos im kostenlosen Plan laut Fehlermeldung nicht verfügbar). Folgen: Vor jeder Arbeit und vor jedem Push `git fetch` und den Stand von `main` beachten; Arbeits-Branches vor dem Draft-PR auf `main` aktualisieren. Schutz gegen fehlerhafte Inhalte sind die Prüfungen im Build (ein roter Build liefert nicht aus).
+- **Kunde schreibt Inhalte direkt auf `main`:** Der Kunde pflegt Inhalte (Kurstermine, Kapazitätsstatus, Slides, Redirects) über das CMS und schreibt dabei, wie in früheren Projekten, direkt auf `main`. Das ist gewollt und keine Regelverletzung. Die Sperre in diesem Projekt bindet nur den Agenten und lokale Werkzeuge. Auf GitHub gibt es keinen Branchschutz (gemessen 2026-12-11: „Branch not protected“, Rulesets leer; für private Repos im kostenlosen Plan laut Fehlermeldung nicht verfügbar). Folgen: Vor jeder Arbeit und vor jedem Push `git fetch` und den Stand von `main` beachten; Arbeits-Branches vor dem Draft-PR auf `main` aktualisieren. Schutz gegen fehlerhafte Inhalte sind die Prüfungen im Build (ein roter Build liefert nicht aus).
 - **Zurückrollen:** Ein fehlerhafter Stand wird per Revert-Commit zurückgenommen oder in Cloudflare durch erneutes Ausspielen eines früheren Deployments. Nie Force-Push, nie `main` zurücksetzen.
 - Push nur auf Arbeitsbranches, Draft-PR, Bericht als Kommentar am Issue. Der erste Push von `main` ist Sache des Eigentümers.
 - Nach dem Merge aktualisiert der Eigentümer den Hauptzweig, danach `scripts/nach-merge.sh <Testzahl> --pfade-aus-pr <Nr>`.
@@ -30,6 +30,7 @@ Name aus `go_variable` in `.factory/factory.conf`. Der Eigentümer setzt es beim
 ## Sicherheit (Rurseezeit)
 - Vertrauliche Projektunterlagen (Überordner: Kontext, Vorfall, Konzepte, Recherche) nicht ins Repo kopieren und nicht in Issues oder Commits zitieren.
 - Keine Kontaktpersonen, Preise oder Budgets im Repo.
+- **Das Repo muss weitergabefähig sein:** Es soll jederzeit an einen anderen Dienstleister übergeben werden können. Darin stehen deshalb keine Namen von Personen, Kunden oder anderen Projekten, keine Preise und Budgets, keine Kommunikation (Mails, Chatverläufe, Telefonnotizen) und keine Kontaktdaten. Rollen heißen „Kunde“, „Eigentümer“, „bisheriger Betreuer“. Gilt auch für Commit-Nachrichten, PR-Texte und Issues. Vertrauliches liegt im Überordner.
 
 ## Zahlen (Rurseezeit)
 Angaben des Eigentümers heißen „laut Eigentümer“. Verweise auf Issues: `rurseezeit#N`.
