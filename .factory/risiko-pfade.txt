@@ -9,6 +9,9 @@ go    .factory/git-hooks/**                       # Git-Hook pre-push
 go    .factory/factory.conf                       # steuert Go-Kennzeichen, geschützte Zweige und Sperrmuster
 go    .factory/risiko-pfade.txt                   # bestimmt, was go ist
 go    .github/workflows/**                        # Automatisierung, voraussichtlich Auslieferung (GitHub plus Cloudflare geplant)
+go    wrangler.jsonc                              # Cloudflare-Deploy-Konfiguration
+go    src/pages/api/**                            # Formular-Endpunkt (Mailversand, Eingaben Dritter)
+go    redirect-seo.config.json                    # Redirect- und SEO-Regeln, wirken auf Rankings
 
 # --- alles andere: mit Prüfung (offen, wird in /kickoff verfeinert) ---
 pruefung **                                       # Auffangregel: nichts ist frei
