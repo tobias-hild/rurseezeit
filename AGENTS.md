@@ -7,20 +7,22 @@ Diese Datei enthält nur, was für dieses Projekt gilt. Eine Regel steht entwede
 ## Projekt
 Rurseezeit: Webseite. Geplant: GitHub plus Cloudflare plus Astro. Profil: `.factory/projekt.md`.
 
-Befehle: OFFEN (Entwicklung, Test, Lint, Build). Frontend-Arbeit folgt verbindlich `~/Dev/wordpress-exit/_templates/A11Y.md`. Texte auf Deutsch.
+Befehle: `pnpm test`, `pnpm build` (Platzhalter, bis das Astro-Gerüst steht; Paketmanager und Node-Version OFFEN), Entwicklung und Lint OFFEN. Tests: Vitest (Zod-Schema, Redirect-Prüfung, Formular-Logik) und axe für A11Y zuerst; Playwright bei Bedarf. Frontend-Arbeit folgt verbindlich `~/Dev/wordpress-exit/_templates/A11Y.md`. Texte auf Deutsch.
 
 ## Architektur in Kürze
 OFFEN, wird in /kickoff geklärt. Der Repo-Ordner `site/` enthält nur Repo-Inhalt; Konzepte, Recherche, Vorschau, Assets und Vorfallunterlagen liegen im Überordner außerhalb von Git und werden nicht ins Repo kopiert.
 
 ## Go-Gates (Rurseezeit)
-- **Rollen und Zweige:** Der Agent baut, der Eigentümer des Projekts entscheidet und merged. Hauptzweig ist `main`; geschützt ist `main` (`.factory/factory.conf`).
+- **Rollen und Zweige:** Der Agent baut, der Eigentümer des Projekts entscheidet und merged die Arbeits-Branches des Agenten. Hauptzweig ist `main`; für den Agenten ist `main` gesperrt (Schutz-Hooks und Git-Hook, `.factory/factory.conf`).
+- **Kunde schreibt Inhalte direkt auf `main`:** Der Kunde pflegt Inhalte (Kurstermine, Kapazitätsstatus, Slides, Redirects) über das CMS und schreibt dabei wie bei Apartment 17 direkt auf `main`. Das ist gewollt und keine Regelverletzung. Die Sperre in diesem Projekt bindet nur den Agenten und lokale Werkzeuge. Auf GitHub gibt es keinen Branchschutz (gemessen 2026-12-11: „Branch not protected“, Rulesets leer; für private Repos im kostenlosen Plan laut Fehlermeldung nicht verfügbar). Folgen: Vor jeder Arbeit und vor jedem Push `git fetch` und den Stand von `main` beachten; Arbeits-Branches vor dem Draft-PR auf `main` aktualisieren. Schutz gegen fehlerhafte Inhalte sind die Prüfungen im Build (ein roter Build liefert nicht aus).
+- **Zurückrollen:** Ein fehlerhafter Stand wird per Revert-Commit zurückgenommen oder in Cloudflare durch erneutes Ausspielen eines früheren Deployments. Nie Force-Push, nie `main` zurücksetzen.
 - Push nur auf Arbeitsbranches, Draft-PR, Bericht als Kommentar am Issue. Der erste Push von `main` ist Sache des Eigentümers.
-- Nach dem Merge aktualisiert der Eigentümer den Hauptzweig, danach `scripts/nach-merge.sh`.
-- Ausgelieferte Pfade: OFFEN (`ausgeliefert_pfade` leer). Solange sie leer sind, sagt der Bericht bei jedem Merge, dass keine Auslieferung konfiguriert ist.
+- Nach dem Merge aktualisiert der Eigentümer den Hauptzweig, danach `scripts/nach-merge.sh <Testzahl> --pfade-aus-pr <Nr>`.
+- Ausgelieferte Pfade laut `.factory/factory.conf`: `src/`, `public/`, `astro.config.mjs`, `wrangler.jsonc`. Berührt ein Diff keinen davon, sagt der Bericht „keine Auslieferung nötig“ und nennt den Grund. Inhaltsänderungen des Kunden liegen unter `content/`; ob dieser Ordner ausgeliefert wird, entscheidet sich mit dem Astro-Gerüst (OFFEN).
 - Aktive Sperren: Schutz-Hooks und Git-Hook laut `.factory/hooks/README.md`; Stand mit `scripts/preflight.sh`.
 
 ### Das Go-Kennzeichen `RURSEEZEIT_GO`
-Name aus `go_variable` in `.factory/factory.conf`. Der Eigentümer setzt es beim Start, nur für einen Auftrag mit ausdrücklichem Go. Sperrmuster sind noch leer (OFFEN), das Kennzeichen hat bis dahin keine Wirkung außer der Anzeige.
+Name aus `go_variable` in `.factory/factory.conf`. Der Eigentümer setzt es beim Start, nur für einen Auftrag mit ausdrücklichem Go. Gesperrt ohne Go sind `wrangler deploy` (`sperre_deploy`) und der Dateiname `.dev.vars` (`sperre_geheimnisse`; das trifft auch die Vorlage mit Endung `.example`, dann mit dem Edit-Werkzeug arbeiten oder den Namen umschreiben). `sperre_produktion` ist leer.
 
 ## Preflight und STOPP (Rurseezeit)
 `scripts/preflight.sh`. Scratch-Ordner: Variable `RURSEEZEIT_SCRATCH`, sonst `~/Dev/wordpress-exit/clients/rurseezeit/scratch` (Überordner, außerhalb von Git).
@@ -37,7 +39,7 @@ Konvention: `playbook/backlog-konvention.md`. Repo für `gh`: `tobias-hild/rurse
 
 ## Code (Rurseezeit)
 - Barrierefreiheit nach `~/Dev/wordpress-exit/_templates/A11Y.md` (Standard WCAG 2.2 AA laut Dokument).
-- Analytics, Formular, Einwilligungen: OFFEN. Vor Go-Live offen: Art.-9-DSGVO-Frage und AVV (siehe `.factory/projekt.md`).
+- Formulare: Selbstbau (Form-Kit), zunächst nur Mail an den Kunden, keine Gesundheitsfragen online. Analytics: Umami, self-hosted. Einwilligungen: OFFEN. Vor Go-Live offen: AVV Umami, Mailweg (Cloudflare Email Sending oder Resend als Rückfall, dann mit AVV und Datenschutztext), Entscheidungen siehe `.factory/projekt.md`.
 
 ## Berichtsgerüst (Rurseezeit)
 Vorlage: `playbook/vorlagen/pull_request_template.md`.

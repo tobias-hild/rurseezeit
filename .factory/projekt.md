@@ -16,7 +16,15 @@ Geplant: Astro, GitHub, Cloudflare. Nicht entschieden: Paketmanager, Node-Versio
 - Der Showcase lag auf einem VPS; das Hosting ist jetzt Cloudflare (Workers Builds, R2). Der VPS entfällt für die Seite.
 - Analytics: Umami, cookielos, self-hosted. AVV zwischen Eigentümer und Kunde vor Go-Live.
 - Formulare: Selbstbau (Form-Kit), zunächst nur Mail an den Kunden. Tally entfällt vorerst. Keine Gesundheitsfragen online; die Art.-9-Frage stellt sich damit nur, falls das später geändert wird. AVV mit einem Formular-Anbieter entfällt.
-- Weiter offen: Cloudflare-Konto (Besitz, Umzug zum Kunden), Livegang-Termin, Analytics-Einwilligung.
+- Weiter offen: Cloudflare-Konto (Besitz, Umzug zum Kunden), Analytics-Einwilligung.
+
+## Kickoff-Entscheidungen, Stand 2026-12-11
+- **Livegang (Rahmen):** nach den Feiertagen, Termin offen. Kein Livegang vor Weihnachten. Die alte Seite ist nicht Teil dieses Projekts.
+- **DNS:** Zone in Cloudflare, Nameserver-Wechsel erst beim Livegang; Registrar und Mail bleiben beim bisherigen Betreuer (wie bei Apartment 17: Nameserver Cloudflare, MX beim Registrar, gemessen 2026-12-11). Vor dem Wechsel Zone vollständig nachbauen, Mail-Einträge „DNS only“. Besitz der Zone und des Kontos: offen.
+- **Mail der Formulare:** Cloudflare Email Sending als Erstwahl (braucht die Zone). Rückfall: Resend mit eigener Absenderdomain, vorher AVV und Datenschutztext (Planung hatte Resend wegen USA ausgeschlossen). Offen: ob Anfragen zusätzlich in D1 gesichert werden (Muster Apartment 17: speichern vor dem Versand, 90 Tage Löschfrist).
+- **Tracker:** GitHub Issues mit Board, Konvention `playbook/backlog-konvention.md`.
+- **Tests:** zuerst Vitest (Zod-Schema, Redirects, Formular-Logik) und axe; Playwright bei Bedarf. `test_muster` folgt mit Vitest. `pnpm test` und `pnpm build` sind Platzhalter, bis das Gerüst steht.
+- **Zugang des Kunden:** Der Kunde meldet sich bei Pages CMS an und schreibt Inhalte direkt auf `main` (wie bei Apartment 17), als Mitarbeiter per Einladung, keine geteilten Passwörter. Auf GitHub gibt es keinen Branchschutz (gemessen), die Regeln des Agenten stehen in `AGENTS.md`. Schutz: roter Build liefert nicht aus; Rollback per Revert-Commit oder früheres Cloudflare-Deployment.
 
 ## Sprache und Ton
 Offen, wird in /kickoff geklärt.
