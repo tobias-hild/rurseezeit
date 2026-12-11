@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# pre-push-Hook. Git übergibt auf stdin je Zeile
+# "<lokaler Ref> <lokaler Hash> <Ziel-Ref> <Ziel-Hash>". Der Hook liest nur,
+# führt nichts aus und blockiert mit Exit 1.
+# Welche Zweige geschützt sind, steht in .factory/factory.conf: Push und Löschen der gesperrten Zweige
+# (geschuetzte_zweige ohne push_erlaubt_zweige) und das Löschen jedes geschützten Zweigs sind gesperrt, dazu jeder
+# Nicht-Fast-Forward-Push. Fehlt die Konfiguration oder ist sie ungültig, blockiert der Hook ebenfalls (fail closed).
+# Aktivieren: scripts/setup-git-hooks.sh (setzt core.hooksPath auf diesen Ordner).
+# Notausgang für den Menschen, der das Repo verantwortet: "git push --no-verify" umgeht diesen Hook bewusst.
+
+NULL40="0000000000000000000000000000000000000000"
+NULL64="0000000000000000000000000000000000000000000000000000000000000000"
+
+ist_null() {
+  [ "$1" = "$NULL40" ] || [ "$1" = "$NULL64" ]
+}
+
+blockiere() {
+  {
+    echo "BLOCKIERT: $1"
+    echo "Warum: $2"
+    echo "Stattdessen: Auf einen Arbeits-Branch pushen (nicht auf: ${conf_push_gesperrt:-geschützte Zweige}) und auf GitHub per Pull Request mergen."
+    echo "Notausgang: 'git push --no-verify' umgeht diesen Hook bewusst – nur für den Menschen gedacht, der das Repo verantwortet."
+  } >&2
+  exit 1
+}
+
+# Fehler des Hooks selbst blockieren ebenfalls (Standardmeldung wie bei den Schutz-Hooks).
+stopp() { # $1 = was fehlt, $2 = Behebungsbefehl
+  {
+    echo "STOPP: Git-Hook pre-push kann nicht prüfen."
+    echo "Was fehlt: $1"
+    echo "So behebst du es (im Terminal, nicht im Agenten):"
+    echo "  $2"
+    echo "Danach prüfen: .factory/git-hooks/pruefe-pre-push.sh"
+    echo "Für den Agenten: Das nicht umgehen. Gib diese Meldung vollständig weiter und warte."
+  } >&2
+  exit 1
+}
+
+# Konfiguration liegt im Ordner dieses Hooks (core.hooksPath ist absolut auf den Hauptordner gesetzt):
+# .factory/git-hooks/../factory.conf. Der Parser liegt in .factory/hooks/factory-conf.sh (nur Shell-Eingebautes).
+case "$0" in */*) hook_dir="${0%/*}";; *) hook_dir=.;; esac
+hook_dir="$(cd "$hook_dir" && pwd)" || stopp "Der Ordner dieses Hooks ist nicht lesbar." "ls -ld .factory/git-hooks"
+parser="$hook_dir/../hooks/factory-conf.sh"
+[ -r "$parser" ] || stopp "Die Datei .factory/hooks/factory-conf.sh fehlt oder ist nicht lesbar." 'git restore .factory/hooks/factory-conf.sh'
+. "$parser"
+[ "${conf_parser_geladen:-}" = 1 ] || stopp "Die Datei .factory/hooks/factory-conf.sh lässt sich nicht vollständig laden." 'git restore .factory/hooks/factory-conf.sh'
+conf_lade "$hook_dir/../factory.conf" || stopp "$conf_fehler." "$conf_fix"
+
+in_liste() { # $1 = Name, $2 = Liste (Wörter oder Zeilen)
+  local w
+  for w in $2; do [ "$w" = "$1" ] && return 0; done
+  return 1
+}
+
+while read -r lokaler_ref lokaler_hash ziel_ref ziel_hash; do
+  [ -n "$lokaler_ref" ] || continue
+
+  ziel_name=""
+  case "$ziel_ref" in refs/heads/*) ziel_name="${ziel_ref#refs/heads/}";; esac
+
+  if [ -n "$ziel_name" ] && in_liste "$ziel_name" "$conf_push_gesperrt"; then
+    blockiere \
+      "Push nach $ziel_ref." \
+      "$ziel_name darf nicht direkt per Push verändert oder gelöscht werden, auch nicht löschend."
+  fi
+
+  if [ -n "$ziel_name" ] && ist_null "$lokaler_hash" && in_liste "$ziel_name" "$conf_geschuetzte_zweige"; then
+    blockiere \
+      "Löschen von $ziel_ref." \
+      "Der geschützte Zweig $ziel_name darf nicht gelöscht werden."
+  fi
+
+  # Löschen anderer Branches ist erlaubt.
+  ist_null "$lokaler_hash" && continue
+
+  # Neuer Branch auf dem Ziel ist erlaubt.
+  ist_null "$ziel_hash" && continue
+
+  if ! git cat-file -e "${ziel_hash}^{commit}" 2>/dev/null; then
+    blockiere \
+      "Ziel-Hash $ziel_hash für $ziel_ref ist lokal nicht vorhanden." \
+      "Ohne das Zielobjekt kann nicht geprüft werden, ob es ein Fast-Forward ist. Erst fetch, dann erneut."
+  fi
+
+  if ! git merge-base --is-ancestor "$ziel_hash" "$lokaler_hash" 2>/dev/null; then
+    blockiere \
+      "Push auf $ziel_ref ist kein Fast-Forward." \
+      "Der bisherige Stand auf dem Ziel ist kein Vorfahre des lokalen Stands (Force-Push oder geänderte Historie)."
+  fi
+done
+
+exit 0

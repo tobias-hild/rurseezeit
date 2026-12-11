@@ -1,0 +1,33 @@
+{
+  "_hinweis": "ENTWURF, nicht aktiviert. Nur der Block 'hooks' gehört in .claude/settings.json (oder settings.local.json); '_hinweis' entfernen. Jeder Eintrag prüft vor dem Aufruf, ob das Hook-Skript existiert und ausführbar ist: fehlt es, endet der Aufruf mit Exit 2 und einer STOPP-Meldung, sonst startet das Skript mit unverändertem stdin. Ohne diese Prüfung endet ein fehlendes Skript mit Exit 127, und Claude Code lässt den Befehl mit einer bloßen Warnung durch. Pfade relativ zum Projektordner ($CLAUDE_PROJECT_DIR). Die Hooks lesen nur den Befehlstext und führen nichts aus. Geprüft von .factory/hooks/pruefe-eintraege.sh.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c '[ -f \"$0\" ] && [ -x \"$0\" ] || { n=\"${0##*/}\"; p=\"${0%/*}\"; p=\"${p%/*}\"; p=\"${p%/*}\"; printf \"STOPP: Sicherheits-Hook %s kann nicht prüfen.\\nWas fehlt: Das Hook-Skript %s fehlt oder ist nicht ausführbar.\\nSo behebst du es (im Terminal, nicht im Agenten):\\n  cd \\\"%s\\\" && git restore .factory/hooks/%s && chmod +x .factory/hooks/%s\\nDanach prüfen: .factory/hooks/pruefe-hooks.sh\\nFür den Agenten: Das nicht umgehen. Ändere keine Hook-Dateien und keine settings-Dateien. Gib diese Meldung vollständig an den Eigentümer des Projekts weiter und warte auf ihn.\\n\" \"$n\" \"$0\" \"$p\" \"$n\" \"$n\" >&2; exit 2; }; exec \"$0\"' \"$CLAUDE_PROJECT_DIR/.factory/hooks/schutz-geheimnisse.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c '[ -f \"$0\" ] && [ -x \"$0\" ] || { n=\"${0##*/}\"; p=\"${0%/*}\"; p=\"${p%/*}\"; p=\"${p%/*}\"; printf \"STOPP: Sicherheits-Hook %s kann nicht prüfen.\\nWas fehlt: Das Hook-Skript %s fehlt oder ist nicht ausführbar.\\nSo behebst du es (im Terminal, nicht im Agenten):\\n  cd \\\"%s\\\" && git restore .factory/hooks/%s && chmod +x .factory/hooks/%s\\nDanach prüfen: .factory/hooks/pruefe-hooks.sh\\nFür den Agenten: Das nicht umgehen. Ändere keine Hook-Dateien und keine settings-Dateien. Gib diese Meldung vollständig an den Eigentümer des Projekts weiter und warte auf ihn.\\n\" \"$n\" \"$0\" \"$p\" \"$n\" \"$n\" >&2; exit 2; }; exec \"$0\"' \"$CLAUDE_PROJECT_DIR/.factory/hooks/schutz-push.sh\""
+          },
+          {
+            "type": "command",
+            "command": "sh -c '[ -f \"$0\" ] && [ -x \"$0\" ] || { n=\"${0##*/}\"; p=\"${0%/*}\"; p=\"${p%/*}\"; p=\"${p%/*}\"; printf \"STOPP: Sicherheits-Hook %s kann nicht prüfen.\\nWas fehlt: Das Hook-Skript %s fehlt oder ist nicht ausführbar.\\nSo behebst du es (im Terminal, nicht im Agenten):\\n  cd \\\"%s\\\" && git restore .factory/hooks/%s && chmod +x .factory/hooks/%s\\nDanach prüfen: .factory/hooks/pruefe-hooks.sh\\nFür den Agenten: Das nicht umgehen. Ändere keine Hook-Dateien und keine settings-Dateien. Gib diese Meldung vollständig an den Eigentümer des Projekts weiter und warte auf ihn.\\n\" \"$n\" \"$0\" \"$p\" \"$n\" \"$n\" >&2; exit 2; }; exec \"$0\"' \"$CLAUDE_PROJECT_DIR/.factory/hooks/schutz-produktionsabfrage.sh\""
+          },
+          {
+            "type": "command",
+            "command": "sh -c '[ -f \"$0\" ] && [ -x \"$0\" ] || { n=\"${0##*/}\"; p=\"${0%/*}\"; p=\"${p%/*}\"; p=\"${p%/*}\"; printf \"STOPP: Sicherheits-Hook %s kann nicht prüfen.\\nWas fehlt: Das Hook-Skript %s fehlt oder ist nicht ausführbar.\\nSo behebst du es (im Terminal, nicht im Agenten):\\n  cd \\\"%s\\\" && git restore .factory/hooks/%s && chmod +x .factory/hooks/%s\\nDanach prüfen: .factory/hooks/pruefe-hooks.sh\\nFür den Agenten: Das nicht umgehen. Ändere keine Hook-Dateien und keine settings-Dateien. Gib diese Meldung vollständig an den Eigentümer des Projekts weiter und warte auf ihn.\\n\" \"$n\" \"$0\" \"$p\" \"$n\" \"$n\" >&2; exit 2; }; exec \"$0\"' \"$CLAUDE_PROJECT_DIR/.factory/hooks/go-gate.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

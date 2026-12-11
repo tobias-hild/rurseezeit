@@ -1,0 +1,32 @@
+# Allgemeine Wortliste für scripts/pruefe-generisch.sh (kalkura#235): Werkzeug- und Stackbegriffe, die in allgemeinen Dateien
+# nur in Adaptern vorkommen dürfen. Eine Zeile je Begriff: "kategorie: regex" (ohne Groß-/Kleinschreibung).
+# "erlaubt kategorie: pfad-glob" nimmt Dateien von einer Kategorie aus. Kommentare in geprüften Dateien zählen wie Text.
+# Regel (im Skript, nicht hier): unter adapter/<name>/ ist das Wort <name> in jeder Kategorie erlaubt.
+# Diese Datei enthält die Wörter selbst und steht deshalb im Manifest unter [gemischt].
+claude: claude
+harness: opencode
+harness: \bpi\b
+harness: anthropic
+harness: codex
+stack: react
+stack: \bvite\b
+stack: vitest
+stack: tailwind
+stack: shadcn
+stack: \bdeno\b
+stack: postgres
+stack: supabase
+stack: netlify
+stack: stripe
+stack: posthog
+stack: resend
+stack: lovable
+stack: playwright
+erlaubt harness: playbook/adapter/*
+erlaubt harness: playbook/adapter/*/*
+erlaubt claude: .factory/hooks/*
+erlaubt claude: .gitignore
+erlaubt claude: playbook/adapter/*
+erlaubt claude: playbook/adapter/*/*
+erlaubt claude: .factory/preflight.d/10-claude.sh
+erlaubt claude: nur-factory.txt

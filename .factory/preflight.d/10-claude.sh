@@ -1,0 +1,1 @@
+../../playbook/adapter/preflight-claude.sh

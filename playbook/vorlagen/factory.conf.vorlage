@@ -1,0 +1,42 @@
+# factory.conf: Projektkonfiguration. VORLAGE von scripts/installieren.sh: jeden Wert prüfen und anpassen, dann diese Zeile löschen.
+# Sie steuert die Sperren der Schutz-Hooks (.factory/hooks/) und des Git-Hooks (.factory/git-hooks/pre-push).
+# Wird NIE mit source geladen, sondern von .factory/hooks/factory-conf.sh streng gelesen: nur Leerzeilen,
+# Kommentarzeilen (#) und Zeilen "schluessel=wert", jeder Schlüssel genau einmal. Keine Inline-Kommentare.
+# Fehlt die Datei, ist sie unlesbar oder fehlt ein Schlüssel, blockieren alle Hooks (fail closed).
+# Aufbau und Werte: .factory/hooks/README.md, Abschnitt Konfiguration.
+
+projekt_name=mein-projekt
+# Erlaubt sind saas und website.
+projekt_typ=website
+
+# Name der Umgebungsvariablen, die ein Go anzeigt (Wert 1). Je Projekt ein eigener Name.
+go_variable=PROJEKT_GO
+
+hauptzweig=main
+# Geschützte Zweige: nie löschen, nie Nicht-Fast-Forward. Der Hauptzweig muss dabei sein.
+geschuetzte_zweige=main
+# Geschützte Zweige, auf die per Fast-Forward gepusht werden darf. Leer = keiner: gepusht wird nur auf Arbeitsbranches.
+push_erlaubt_zweige=
+
+# Sperrmuster: durch Semikolon getrennt, je Muster Wörter in dieser Reihenfolge. Leer = keine Muster.
+# Die Sperre für Umgebungsdateien gilt immer, unabhängig von diesen Zeilen.
+sperre_deploy=
+sperre_geheimnisse=
+sperre_produktion=
+
+# Vertraulichkeit: privater_ordner liegt im Projekt und nie im Factory-Repo.
+repo_geteilt=nein
+privater_ordner=intern
+
+# Test, Build, Auslieferung und Scratch-Ordner (gelesen von nach-merge.sh und scripts/scratch-pfad.mjs). Leer = nicht konfiguriert.
+test_befehl=
+test_muster=
+test_muster_dateien=
+build_befehl=
+ausgeliefert_pfade=
+# Umgebungsvariable, die den Scratch-Ordner setzt, und Standardpfad, wenn sie fehlt oder leer ist (~/ = Home).
+# scratch_standard: ENTSCHEIDEN ist absichtlich ungültig. Das Projekt muss einen Ordner im Projektordner ausdrücklich wählen,
+# nie einen Ordner neben dem Projektordner im gemeinsamen Elternordner. Beispiele: Ordner neben dem Repo, außerhalb von Git
+# (~/Dev/<projekt>/scratch); oder Ordner im Repo, per .gitignore ausgenommen (~/Dev/<repo>/.scratch).
+scratch_variable=PROJEKT_SCRATCH
+scratch_standard=ENTSCHEIDEN

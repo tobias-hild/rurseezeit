@@ -1,0 +1,14 @@
+# risiko-pfade.txt (Rurseezeit). Eine Regel je Zeile: <stufe> <glob> # Grund
+# Stufen: frei | pruefung (= "mit Prüfung") | go (= "nur mit Go")
+# Auswertung: höchste Stufe aller geänderten Dateien eines PR gilt. Es gilt die erste passende Regel von oben nach unten je Datei.
+# Stand 2026-12-11: nur das, was feststeht. Stackabhängige Regeln (Deploy-Konfiguration, Formular, Analytics) folgen in /kickoff.
+
+# --- nur mit Go: die Sperren selbst ---
+go    .factory/hooks/**                           # Schutz-Hooks
+go    .factory/git-hooks/**                       # Git-Hook pre-push
+go    .factory/factory.conf                       # steuert Go-Kennzeichen, geschützte Zweige und Sperrmuster
+go    .factory/risiko-pfade.txt                   # bestimmt, was go ist
+go    .github/workflows/**                        # Automatisierung, voraussichtlich Auslieferung (GitHub plus Cloudflare geplant)
+
+# --- alles andere: mit Prüfung (offen, wird in /kickoff verfeinert) ---
+pruefung **                                       # Auffangregel: nichts ist frei
