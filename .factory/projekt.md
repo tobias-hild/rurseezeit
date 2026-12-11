@@ -12,11 +12,11 @@ Rurseezeit: Webseite (Typ website). Geplant: GitHub plus Cloudflare plus Astro. 
 ## Stack
 Geplant: Astro, GitHub, Cloudflare. Nicht entschieden: Paketmanager, Node-Version, Testwerkzeuge, Build- und Deploy-Weg. Offen, wird in /kickoff geklärt.
 
-## Älterer Stand, nicht neu entschieden (aus dem Projektkontext)
-- Der Showcase lag auf einem VPS.
-- Cookielose Analytics (Umami).
-- Formular-Tool als Kandidat: Tally.
-- Vor Go-Live zu klären: Art.-9-DSGVO-Frage (Gesundheits-Selbstauskunft bei Kursanmeldung) und AVV mit dem Formular-Anbieter.
+## Entscheidungen, Stand 2026-12-11 (ersetzt den älteren Stand aus dem Projektkontext)
+- Der Showcase lag auf einem VPS; das Hosting ist jetzt Cloudflare (Workers Builds, R2). Der VPS entfällt für die Seite.
+- Analytics: Umami, cookielos, self-hosted. AVV zwischen Eigentümer und Kunde vor Go-Live.
+- Formulare: Selbstbau (Form-Kit), zunächst nur Mail an den Kunden. Tally entfällt vorerst. Keine Gesundheitsfragen online; die Art.-9-Frage stellt sich damit nur, falls das später geändert wird. AVV mit einem Formular-Anbieter entfällt.
+- Weiter offen: Cloudflare-Konto (Besitz, Umzug zum Kunden), Livegang-Termin, Analytics-Einwilligung.
 
 ## Sprache und Ton
 Offen, wird in /kickoff geklärt.
