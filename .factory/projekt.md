@@ -36,5 +36,7 @@ Preflight: `scripts/preflight.sh`. Deploy: offen, wird in /kickoff geklärt (Clo
 ## Umgebung und Backlog
 Remote: `https://github.com/tobias-hild/rurseezeit.git`. Backlog-Konvention: `playbook/backlog-konvention.md`. Weiteres offen, wird in /kickoff geklärt.
 
+Chat-Übergaben liegen auf dem geschützten Zweig `uebergaben` (nur Claude Code schreibt, per Fast-Forward-Push).
+
 ## Prüf-Konto, Schreibsperre, Testumgebung
 Offen, wird in /kickoff geklärt.
